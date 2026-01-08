@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,10 +29,10 @@
         body {
             font-family: 'Outfit', sans-serif;
             background-color: var(--bg-color);
-            background-image: 
-                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
-                radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
-                radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+            background-image:
+                radial-gradient(at 0% 0%, hsla(253, 16%, 7%, 1) 0, transparent 50%),
+                radial-gradient(at 50% 0%, hsla(225, 39%, 30%, 1) 0, transparent 50%),
+                radial-gradient(at 100% 0%, hsla(339, 49%, 30%, 1) 0, transparent 50%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -58,6 +59,7 @@
             margin-bottom: 8px;
             background: var(--primary-gradient);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
             text-align: center;
         }
@@ -74,9 +76,63 @@
             position: relative;
         }
 
+        .label-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .label-wrapper label {
+            margin-bottom: 0;
+            cursor: pointer;
+        }
+
+        .info-icon {
+            color: var(--text-muted);
+            cursor: help;
+            position: relative;
+            display: flex;
+            align-items: center;
+            transition: color 0.2s ease;
+        }
+
+        .info-icon:hover {
+            color: #a855f7;
+        }
+
+        .tooltip {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(8px);
+            width: 220px;
+            padding: 10px 12px;
+            background: #1e293b;
+            color: #f8fafc;
+            font-size: 0.75rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+            z-index: 20;
+            text-align: center;
+            line-height: 1.4;
+            font-weight: 400;
+            margin-bottom: 8px;
+        }
+
+        .info-icon:hover .tooltip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
         label {
             display: block;
-            margin-bottom: 8px;
             font-size: 0.9rem;
             color: var(--text-muted);
             font-weight: 400;
@@ -88,7 +144,8 @@
             align-items: center;
         }
 
-        .currency-symbol, .percent-symbol {
+        .currency-symbol,
+        .percent-symbol {
             position: absolute;
             color: var(--text-muted);
             pointer-events: none;
@@ -118,7 +175,7 @@
         .input-wrapper input[type="number"].has-currency {
             padding-left: 32px;
         }
-        
+
         .input-wrapper input[type="number"].has-percent {
             padding-right: 32px;
         }
@@ -159,6 +216,7 @@
             font-size: 2.5rem;
             background: var(--primary-gradient);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
@@ -174,8 +232,15 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         /* Ranges styles (optional polish) */
@@ -183,6 +248,7 @@
             margin-top: 8px;
             width: 100%;
             -webkit-appearance: none;
+            appearance: none;
             background: transparent;
         }
 
@@ -204,8 +270,70 @@
             background: var(--input-border);
             border-radius: 2px;
         }
+
+        .disclaimer {
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 24px;
+            font-style: italic;
+            opacity: 0.8;
+            line-height: 1.4;
+        }
+
+        .toggle-advanced-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .toggle-button {
+            background: none;
+            border: none;
+            color: var(--primary-gradient);
+            /* Since gradient text on button is tricky without extra markup, let's use a solid color matching the theme */
+            color: #a855f7;
+            font-family: inherit;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .toggle-button:hover {
+            background: rgba(168, 85, 247, 0.1);
+        }
+
+        .toggle-button .chevron {
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-button.active .chevron {
+            transform: rotate(180deg);
+        }
+
+        .advanced-options {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-height 0.4s ease-out, opacity 0.3s ease-out;
+        }
+
+        .advanced-options.visible {
+            max-height: 500px;
+            /* Arbitrary large height */
+            opacity: 1;
+            margin-bottom: 24px;
+            /* Space before results when open */
+            transition: max-height 0.4s ease-in, opacity 0.3s ease-in;
+        }
     </style>
 </head>
+
 <body>
 
     <div class="container">
@@ -213,7 +341,18 @@
         <p class="subtitle">Visualize your debt free date</p>
 
         <div class="input-group">
-            <label for="loanAmount">Loan Amount</label>
+            <div class="label-wrapper">
+                <label for="loanAmount">Loan Amount</label>
+                <div class="info-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    <div class="tooltip">The total amount of money you currently owe on the loan.</div>
+                </div>
+            </div>
             <div class="input-wrapper">
                 <span class="currency-symbol">$</span>
                 <input type="number" id="loanAmount" class="has-currency" value="10000" min="0" step="100">
@@ -221,7 +360,18 @@
         </div>
 
         <div class="input-group">
-            <label for="interestRate">Interest Rate (Annual)</label>
+            <div class="label-wrapper">
+                <label for="interestRate">Interest Rate (Annual)</label>
+                <div class="info-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    <div class="tooltip">The annual percentage rate (APR) charged by your lender.</div>
+                </div>
+            </div>
             <div class="input-wrapper">
                 <input type="number" id="interestRate" class="has-percent" value="5.5" min="0" step="0.1">
                 <span class="percent-symbol">%</span>
@@ -229,10 +379,94 @@
         </div>
 
         <div class="input-group">
-            <label for="monthlyPayment">Monthly Payment</label>
+            <div class="label-wrapper">
+                <label for="monthlyPayment">Total Monthly Payment</label>
+                <div class="info-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    <div class="tooltip">The total amount you pay to the bank each month (including escrow if
+                        applicable).</div>
+                </div>
+            </div>
             <div class="input-wrapper">
                 <span class="currency-symbol">$</span>
                 <input type="number" id="monthlyPayment" class="has-currency" value="500" min="0" step="10">
+            </div>
+        </div>
+
+        <div class="toggle-advanced-container">
+            <button id="toggleAdvanced" class="toggle-button">
+                <span>Show Advanced Options</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="chevron">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+            </button>
+        </div>
+
+        <div id="advancedOptions" class="advanced-options">
+            <div class="input-group">
+                <div class="label-wrapper">
+                    <label for="escrowAmount">Monthly Escrow</label>
+                    <div class="info-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                        <div class="tooltip">Taxes and insurance included in your monthly payment. This does NOT pay
+                            down your loan.</div>
+                    </div>
+                </div>
+                <div class="input-wrapper">
+                    <span class="currency-symbol">$</span>
+                    <input type="number" id="escrowAmount" class="has-currency" value="0" min="0" step="10">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <div class="label-wrapper">
+                    <label for="lumpSumAmount">One-time Lump Sum Payment</label>
+                    <div class="info-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                        <div class="tooltip">A single extra payment you plan to make to reduce your balance
+                            significantly.</div>
+                    </div>
+                </div>
+                <div class="input-wrapper">
+                    <span class="currency-symbol">$</span>
+                    <input type="number" id="lumpSumAmount" class="has-currency" value="0" min="0" step="100">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <div class="label-wrapper">
+                    <label for="lumpSumMonth">Lump Sum Month</label>
+                    <div class="info-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                        <div class="tooltip">The number of months from today when you will make the lump sum payment.
+                        </div>
+                    </div>
+                </div>
+                <div class="input-wrapper">
+                    <input type="number" id="lumpSumMonth" value="1" min="1" step="1">
+                </div>
             </div>
         </div>
 
@@ -247,16 +481,27 @@
                 <div class="result-label">Total Interest Paid</div>
                 <div class="result-value" id="totalInterest">$0.00</div>
             </div>
+            <div class="result-item">
+                <div class="result-label">Total Amount Paid</div>
+                <div class="result-value" id="totalPaid">$0.00</div>
+            </div>
         </div>
+
+        <p class="disclaimer">* Note: The debt free date and interest paid are estimates based on the provided data.
+            Actual values may vary due to daily interest accrual, rate changes, or other factors.</p>
     </div>
 
     <script>
         const loanAmountInput = document.getElementById('loanAmount');
         const interestRateInput = document.getElementById('interestRate');
         const monthlyPaymentInput = document.getElementById('monthlyPayment');
-        
+        const escrowInput = document.getElementById('escrowAmount');
+        const lumpSumInput = document.getElementById('lumpSumAmount');
+        const lumpSumMonthInput = document.getElementById('lumpSumMonth');
+
         const payoffDateEl = document.getElementById('payoffDate');
         const totalInterestEl = document.getElementById('totalInterest');
+        const totalPaidEl = document.getElementById('totalPaid');
         const errorMessageEl = document.getElementById('errorMessage');
 
         function formatCurrency(num) {
@@ -272,10 +517,14 @@
             const loanAmount = parseFloat(loanAmountInput.value);
             const interestRate = parseFloat(interestRateInput.value);
             const monthlyPayment = parseFloat(monthlyPaymentInput.value);
+            const escrow = parseFloat(escrowInput.value) || 0;
+            const lumpSum = parseFloat(lumpSumInput.value) || 0;
+            const lumpSumMonth = parseInt(lumpSumMonthInput.value) || 1;
 
             if (isNaN(loanAmount) || isNaN(interestRate) || isNaN(monthlyPayment) || loanAmount <= 0) {
                 payoffDateEl.innerText = "--";
                 totalInterestEl.innerText = "--";
+                totalPaidEl.innerText = "--";
                 errorMessageEl.style.display = 'none';
                 return;
             }
@@ -283,14 +532,27 @@
             // Monthly interest rate
             const monthlyRate = (interestRate / 100) / 12;
 
-            // Check if payment is sufficient to cover interest
+            // Effective Principal + Interest payment
+            const effectivePayment = monthlyPayment - escrow;
+
+            // Check if payment is sufficient to cover interest (using initial balance)
             const initialMonthlyInterest = loanAmount * monthlyRate;
-            
-            if (monthlyRate > 0 && monthlyPayment <= initialMonthlyInterest) {
-                errorMessageEl.innerText = `Payment too low. Minimum payment to cover interest is ${formatCurrency(initialMonthlyInterest + 0.01)}.`;
+
+            if (effectivePayment <= 0) {
+                errorMessageEl.innerText = `Total payment must be greater than escrow amount (${formatCurrency(escrow)}).`;
                 errorMessageEl.style.display = 'block';
                 payoffDateEl.innerText = "Never";
                 totalInterestEl.innerText = "Infinite";
+                totalPaidEl.innerText = "Infinite";
+                return;
+            }
+
+            if (monthlyRate > 0 && effectivePayment <= initialMonthlyInterest) {
+                errorMessageEl.innerText = `Payment too low. With escrow deducted, your principal+interest payment is ${formatCurrency(effectivePayment)}. Minimum to cover interest is ${formatCurrency(initialMonthlyInterest + 0.01)}.`;
+                errorMessageEl.style.display = 'block';
+                payoffDateEl.innerText = "Never";
+                totalInterestEl.innerText = "Infinite";
+                totalPaidEl.innerText = "Infinite";
                 return;
             }
 
@@ -299,38 +561,55 @@
             let balance = loanAmount;
             let totalInterest = 0;
             let months = 0;
-            
-            // Safety break just in case, though the check above handles the mathematical impossibility
             const MAX_MONTHS = 1200; // 100 years
 
             while (balance > 0 && months < MAX_MONTHS) {
+                months++; // Start processing month 1
+
+                // Add Interest
                 const interest = balance * monthlyRate;
                 totalInterest += interest;
-                const principal = monthlyPayment - interest;
-                
+
+                // Apply Lump Sum if applicable
+                if (months === lumpSumMonth) {
+                    balance -= lumpSum;
+                    // If lump sum clears the balance, handle it
+                    if (balance <= 0) {
+                        break;
+                    }
+                }
+
+                // Apply P&I Payment
+                const principal = effectivePayment - interest;
                 balance -= principal;
-                months++;
             }
-            
+
             if (balance > 0) {
-                 // Should technically not happen due to pre-check, but good for safety
                 payoffDateEl.innerText = "> 100 Years";
                 totalInterestEl.innerText = formatCurrency(totalInterest);
+                totalPaidEl.innerText = "Infinite"; // Effectively
                 return;
             }
 
             // Calculate Date
             const today = new Date();
             const futureDate = new Date(today.setMonth(today.getMonth() + months));
-            
+
             const monthName = futureDate.toLocaleDateString('en-US', { month: 'long' });
             const year = futureDate.getFullYear();
 
+            // Total Paid = Principal + Total Interest + Total Escrow
+            // Note: Principal paid is exactly the loan amount. 
+            // Total Escrow is Escrow Amount * Months.
+            const totalEscrow = escrow * months;
+            const totalPaid = loanAmount + totalInterest + totalEscrow;
+
             payoffDateEl.innerText = `${monthName} ${year}`;
             totalInterestEl.innerText = formatCurrency(totalInterest);
+            totalPaidEl.innerText = formatCurrency(totalPaid);
         }
 
-        const inputs = [loanAmountInput, interestRateInput, monthlyPaymentInput];
+        const inputs = [loanAmountInput, interestRateInput, monthlyPaymentInput, escrowInput, lumpSumInput, lumpSumMonthInput];
         inputs.forEach(input => {
             input.addEventListener('input', calculate);
         });
@@ -338,6 +617,41 @@
         // Initial Calc
         calculate();
 
+        // Advanced Options Toggle
+        const toggleBtn = document.getElementById('toggleAdvanced');
+        const advancedOptions = document.getElementById('advancedOptions');
+        const btnText = toggleBtn.querySelector('span');
+
+        toggleBtn.addEventListener('click', () => {
+            const isExpanding = !advancedOptions.classList.contains('visible');
+            toggleBtn.classList.toggle('active');
+
+            if (isExpanding) {
+                // Open
+                advancedOptions.classList.add('visible');
+                btnText.textContent = "Hide Advanced Options";
+
+                // Wait for animation to finish, then allow overflow so tooltips show
+                // Using setTimeout as a robust fallback to transitionend
+                setTimeout(() => {
+                    if (advancedOptions.classList.contains('visible')) {
+                        advancedOptions.style.overflow = 'visible';
+                    }
+                }, 400); // matches CSS transition time
+
+            } else {
+                // Close
+                advancedOptions.style.overflow = 'hidden'; // Clip immediately for animation
+
+                // Force browser to register the overflow change before removing class
+                requestAnimationFrame(() => {
+                    advancedOptions.classList.remove('visible');
+                    btnText.textContent = "Show Advanced Options";
+                });
+            }
+        });
+
     </script>
 </body>
+
 </html>

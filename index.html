@@ -220,6 +220,14 @@
             -webkit-text-fill-color: transparent;
         }
 
+        .result-subtext {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            opacity: 0.7;
+            font-weight: 400;
+        }
+
         .error-message {
             color: var(--error-color);
             text-align: center;
@@ -476,6 +484,7 @@
             <div class="result-item">
                 <div class="result-label">Debt Free Date</div>
                 <div class="result-value large" id="payoffDate">--</div>
+                <div id="payoffMonths" class="result-subtext"></div>
             </div>
             <div class="result-item">
                 <div class="result-label">Total Interest Paid</div>
@@ -500,6 +509,7 @@
         const lumpSumMonthInput = document.getElementById('lumpSumMonth');
 
         const payoffDateEl = document.getElementById('payoffDate');
+        const payoffMonthsEl = document.getElementById('payoffMonths');
         const totalInterestEl = document.getElementById('totalInterest');
         const totalPaidEl = document.getElementById('totalPaid');
         const errorMessageEl = document.getElementById('errorMessage');
@@ -523,6 +533,7 @@
 
             if (isNaN(loanAmount) || isNaN(interestRate) || isNaN(monthlyPayment) || loanAmount <= 0) {
                 payoffDateEl.innerText = "--";
+                payoffMonthsEl.innerText = "";
                 totalInterestEl.innerText = "--";
                 totalPaidEl.innerText = "--";
                 errorMessageEl.style.display = 'none';
@@ -542,6 +553,7 @@
                 errorMessageEl.innerText = `Total payment must be greater than escrow amount (${formatCurrency(escrow)}).`;
                 errorMessageEl.style.display = 'block';
                 payoffDateEl.innerText = "Never";
+                payoffMonthsEl.innerText = "";
                 totalInterestEl.innerText = "Infinite";
                 totalPaidEl.innerText = "Infinite";
                 return;
@@ -551,6 +563,7 @@
                 errorMessageEl.innerText = `Payment too low. With escrow deducted, your principal+interest payment is ${formatCurrency(effectivePayment)}. Minimum to cover interest is ${formatCurrency(initialMonthlyInterest + 0.01)}.`;
                 errorMessageEl.style.display = 'block';
                 payoffDateEl.innerText = "Never";
+                payoffMonthsEl.innerText = "";
                 totalInterestEl.innerText = "Infinite";
                 totalPaidEl.innerText = "Infinite";
                 return;
@@ -586,6 +599,7 @@
 
             if (balance > 0) {
                 payoffDateEl.innerText = "> 100 Years";
+                payoffMonthsEl.innerText = "";
                 totalInterestEl.innerText = formatCurrency(totalInterest);
                 totalPaidEl.innerText = "Infinite"; // Effectively
                 return;
@@ -605,6 +619,7 @@
             const totalPaid = loanAmount + totalInterest + totalEscrow;
 
             payoffDateEl.innerText = `${monthName} ${year}`;
+            payoffMonthsEl.innerText = `(${months} month${months !== 1 ? 's' : ''})`;
             totalInterestEl.innerText = formatCurrency(totalInterest);
             totalPaidEl.innerText = formatCurrency(totalPaid);
         }
